@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Phone Store : pages de contenu (réparations, boutique, mentions légales,
+   confidentialité, 404). Sobre, mêmes tokens.
+   ========================================================================== */
+
+.page-contenu { padding-block: var(--e-4) var(--e-7); }
+.page-contenu .titre-page { margin-top: var(--e-2); }
+.page-contenu__corps { max-width: 72ch; margin-top: var(--e-5); }
+.page-contenu h2 { margin-top: var(--e-6); font-family: var(--police-titre); font-weight: 600; font-size: 24px; line-height: 1.2; text-transform: uppercase; color: var(--petrole); }
+.page-contenu h3 { margin-top: var(--e-4); font-family: var(--police-titre); font-weight: 500; font-size: 20px; color: var(--petrole); }
+.page-contenu p { margin-top: var(--e-3); }
+.page-contenu ul, .page-contenu ol { margin: var(--e-3) 0 0; padding-left: var(--e-5); }
+.page-contenu li + li { margin-top: var(--e-1); }
+.page-contenu .btn { margin-top: var(--e-4); }
+
+/* Encart d'information ou d'appel à l'action */
+.encart { margin-top: var(--e-5); padding: var(--e-4); border-radius: var(--rayon-l); background: var(--cyan-voile); color: var(--petrole); }
+.encart--gris { background: var(--gris-fond); }
+.encart__titre { font-family: var(--police-titre); font-weight: 500; font-size: 22px; line-height: 1.2; color: var(--petrole); }
+.encart p { margin-top: var(--e-2); }
+.encart .btn { margin-top: var(--e-3); }
+
+/* Horaires */
+.horaires { display: grid; grid-template-columns: auto 1fr; gap: var(--e-1) var(--e-4); margin: var(--e-3) 0 0; padding: 0; list-style: none; }
+.horaires dt { font-weight: 600; color: var(--petrole); }
+.horaires dd { margin: 0; color: var(--texte-doux); }
+
+/* Liste d'informations avec icône (adresse, téléphone, horaires) */
+.liste-infos { display: grid; gap: var(--e-3); margin: var(--e-4) 0 0; padding: 0; list-style: none; }
+.liste-infos li { display: flex; align-items: flex-start; gap: var(--e-3); margin: 0; }
+.liste-infos .icone { margin-top: 2px; color: var(--sarcelle); }
+
+/* Page 404 */
+.page-404 { display: grid; justify-items: center; gap: var(--e-3); padding-block: var(--e-8); text-align: center; }
+.page-404__code { font-family: var(--police-titre); font-weight: 700; font-size: 96px; line-height: 1; color: var(--sarcelle); }
+.page-404 p { max-width: 40ch; color: var(--texte-doux); }
+
+@media (min-width: 768px) {
+  .page-contenu h2 { font-size: 28px; }
+  .encart { padding: var(--e-5); }
+}

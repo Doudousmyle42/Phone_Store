@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Photo du produit à venir">
+  <rect width="400" height="400" fill="#F3F6F7"/>
+  <g fill="none" stroke="#4F6468" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="148" y="90" width="104" height="220" rx="16"/>
+    <path d="M148 130h104M148 270h104"/>
+    <path d="M186 292h28"/>
+    <path d="M186 110h28"/>
+  </g>
+</svg>

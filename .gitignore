@@ -1,0 +1,31 @@
+# Configuration locale (secrets, chemins) : seul config.example.php est versionné
+config/config.php
+
+# Base SQLite locale et ses fichiers temporaires
+storage/*.sqlite
+storage/*.sqlite-*
+storage/*.db
+
+# Journaux et sessions
+storage/logs/*
+!storage/logs/.gitkeep
+storage/sessions/*
+!storage/sessions/.gitkeep
+*.log
+
+# Identifiants de démo : jamais versionnés
+storage/admin-identifiants-demo.txt
+
+# Photos produits envoyées depuis l'admin
+public/uploads/products/*
+!public/uploads/products/.gitkeep
+
+# Systèmes et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json

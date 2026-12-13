@@ -1,0 +1,85 @@
+/* Tunnel de commande (panier, coordonnées, confirmation). Les styles génériques sont dans base.css. */
+
+.disposition { display: grid; gap: var(--e-4); margin-top: var(--e-4); }
+.bloc { padding: var(--e-4); border-radius: var(--rayon-l); background: var(--blanc); border: 1px solid var(--bordure); }
+.bloc--gris { background: var(--gris-fond); border: 0; }
+.pile { display: grid; gap: var(--e-4); }
+.espace-haut { margin-top: var(--e-5); }
+.centre { text-align: center; margin-top: var(--e-2); }
+
+/* Étapes */
+.etapes { display: flex; gap: var(--e-2); padding: 0; list-style: none; margin-top: var(--e-3); }
+.etapes li { flex: 1; display: grid; gap: var(--e-1); font-size: 14px; font-weight: 500; color: var(--texte-doux); }
+.etapes li::before { content: ""; height: 4px; border-radius: 2px; background: var(--bordure); }
+.etapes li[aria-current="step"], .etapes li.fait { color: var(--petrole); font-weight: 600; }
+.etapes li[aria-current="step"]::before { background: var(--sarcelle-fonce); }
+.etapes li.fait::before { background: var(--petrole); }
+
+/* Lignes du panier */
+.lignes { display: grid; padding: 0; list-style: none; }
+.ligne { display: grid; grid-template-columns: 72px 1fr; gap: var(--e-3); padding-block: var(--e-4); border-bottom: 1px solid var(--bordure); }
+.ligne:first-child { padding-top: 0; }
+.ligne__visuel { width: 72px; height: 72px; overflow: hidden; border-radius: var(--rayon); background: var(--gris-fond); display: grid; place-items: center; color: var(--texte-doux); }
+.ligne__visuel img { width: 100%; height: 100%; object-fit: cover; }
+.ligne__nom { font-family: var(--police-titre); font-weight: 500; font-size: 20px; line-height: 1.2; color: var(--petrole); }
+.ligne__nom a { color: inherit; text-decoration: none; }
+.ligne__bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2); margin-top: var(--e-2); grid-column: 1 / -1; }
+.ligne__outils { display: flex; align-items: center; gap: var(--e-2); }
+.ligne .prix { font-size: 22px; }
+
+/* Récapitulatif */
+.recap dl { display: grid; grid-template-columns: 1fr auto; gap: var(--e-2) var(--e-3); margin-top: var(--e-3); }
+.recap dd { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+.recap__total { padding-top: var(--e-3); border-top: 1px solid var(--bordure); font-weight: 600; color: var(--petrole); }
+dd.recap__total { font-family: var(--police-titre); font-weight: 700; font-size: 28px; }
+.recap .btn { margin-top: var(--e-4); }
+.recap__note { margin-top: var(--e-3); display: flex; gap: var(--e-2); align-items: flex-start; font-size: 14px; color: var(--texte-doux); }
+.recap__note .icone { width: 20px; height: 20px; flex: none; color: var(--sarcelle); margin-top: 2px; }
+.recap__articles { display: grid; gap: var(--e-1); margin-top: var(--e-3); padding: 0; list-style: none; font-size: 15px; }
+.recap__articles li { display: flex; justify-content: space-between; gap: var(--e-3); }
+
+/* Panier vide */
+.vide { display: grid; justify-items: center; gap: var(--e-3); margin-top: var(--e-5); padding: var(--e-6) var(--e-4); text-align: center; }
+.vide .icone { width: 56px; height: 56px; color: var(--sarcelle); stroke-width: 1.5; }
+
+/* Confirmation */
+.confirmation__tete { display: grid; justify-items: start; gap: var(--e-2); }
+.confirmation__coche { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--succes-fond); color: var(--succes); }
+.confirmation__coche .icone { width: 32px; height: 32px; stroke-width: 2.5; }
+.confirmation__colonnes { display: grid; gap: var(--e-4); margin-top: var(--e-5); }
+.numero { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-3); margin-top: var(--e-2); }
+.numero__valeur { font-weight: 600; font-size: 20px; letter-spacing: 0.04em; color: var(--petrole); font-variant-numeric: tabular-nums; padding: var(--e-1) var(--e-3); border: 1px dashed var(--petrole); border-radius: var(--rayon); background: var(--blanc); }
+.instructions { background: var(--cyan-voile); border-color: var(--cyan-pale); }
+.instructions__operateur { display: inline-block; margin-bottom: var(--e-2); padding: 2px var(--e-3); border-radius: var(--rayon-s); background: var(--petrole); color: var(--texte-inverse); font-family: var(--police-titre); font-weight: 600; font-size: 16px; text-transform: uppercase; letter-spacing: 0.06em; }
+.instructions ol { display: grid; gap: var(--e-4); margin-top: var(--e-4); padding: 0; list-style: none; counter-reset: pas; }
+.instructions li { display: grid; grid-template-columns: 36px 1fr; gap: var(--e-3); counter-increment: pas; }
+.instructions li::before { content: counter(pas); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--sarcelle-fonce); color: var(--texte-inverse); font-family: var(--police-titre); font-weight: 700; font-size: 18px; }
+.a-copier { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-1) var(--e-2); margin-top: var(--e-1); }
+.a-copier strong { font-size: 18px; font-weight: 600; color: var(--petrole); font-variant-numeric: tabular-nums; padding: 0 var(--e-2); border-radius: var(--rayon-s); background: var(--blanc); }
+.btn-copier { display: inline-flex; align-items: center; gap: var(--e-1); min-height: var(--cible); padding: 0 var(--e-3); border: 1px solid var(--sarcelle-fonce); border-radius: var(--rayon); background: var(--blanc); color: var(--sarcelle-fonce); font-weight: 600; font-size: 14px; cursor: pointer; }
+.btn-copier[hidden] { display: none; }
+.btn-copier .icone { width: 18px; height: 18px; }
+.montant { margin-top: var(--e-2); font-size: 36px; }
+.reference { display: grid; gap: var(--e-2); margin-top: var(--e-5); padding-top: var(--e-4); border-top: 1px solid var(--cyan-pale); }
+.reference .champ { margin: 0; }
+.reference .btn { margin-top: var(--e-1); }
+details.recap-replie summary { display: flex; align-items: center; justify-content: space-between; min-height: var(--cible); cursor: pointer; font-weight: 600; color: var(--petrole); }
+details.recap-replie summary .icone { width: 20px; height: 20px; }
+details.recap-replie[open] summary .icone { rotate: 180deg; }
+
+[hidden] { display: none !important; }
+
+@media (min-width: 768px) {
+  .bloc { padding: var(--e-5); }
+  .ligne { grid-template-columns: 96px 1fr auto; align-items: center; }
+  .ligne__visuel { width: 96px; height: 96px; }
+  .ligne__bas { grid-column: auto; margin-top: 0; flex-direction: column; align-items: flex-end; }
+  .confirmation__colonnes { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+@media (min-width: 1024px) {
+  .disposition { grid-template-columns: 1fr 360px; gap: var(--e-5); align-items: start; }
+  .disposition > aside { position: sticky; top: 96px; }
+}
+
+/* Champ piège anti-robots : hors écran, jamais visible ni atteignable au clavier. */
+.champ-piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

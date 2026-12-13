@@ -1,0 +1,53 @@
+# Phone Store - public/.htaccess (Apache 2.4, OVH mutualisé)
+Options -Indexes
+DirectoryIndex index.php
+
+# Fichiers cachés (.env, .git, ...) : accès interdit
+<IfModule mod_authz_core.c>
+    <FilesMatch "^\.">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "^\.">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType image/webp .webp
+    AddType image/svg+xml .svg .svgz
+    AddType application/manifest+json .webmanifest
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirection HTTPS : décommenter si besoin (le PHP gère aussi app.force_https)
+    # RewriteCond %{HTTPS} !=on
+    # RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    # RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+    # Fichiers et dossiers existants servis tels quels
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Tout le reste passe par le contrôleur frontal
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Cache long sur les ressources statiques (versionnées par ?v=filemtime).
+# <LocationMatch> est interdit dans un .htaccess : on cible les extensions.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    <FilesMatch "\.(css|js|svg|webp|png|jpe?g|woff2?)$">
+        ExpiresDefault "access plus 1 year"
+    </FilesMatch>
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|svg|webp|png|jpe?g|woff2?)$">
+        Header set Cache-Control "public, max-age=31536000"
+    </FilesMatch>
+</IfModule>

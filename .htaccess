@@ -1,0 +1,32 @@
+# Phone Store - .htaccess racine.
+# Utile seulement si l'hébergement pointe sur site/ au lieu de public/ (recommandé : pointer sur public/).
+Options -Indexes
+
+# Interdire les dossiers internes et les fichiers sensibles
+<IfModule mod_authz_core.c>
+    <FilesMatch "(\.(sql|ini|txt|md|sqlite|log|lock|json|sh|ps1)$|^(serve|\.gitignore|\.gitkeep)$)">
+        Require all denied
+    </FilesMatch>
+    # robots.txt reste public
+    <Files "robots.txt">
+        Require all granted
+    </Files>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "(\.(sql|ini|txt|md|sqlite|log|lock|json|sh|ps1)$|^(serve|\.gitignore|\.gitkeep)$)">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Dossiers non publics : 403
+    RewriteRule ^(app|config|database|storage|dev|tests)(/|$) - [F,L]
+    RewriteRule ^README - [F,L,NC]
+
+    # Tout le reste est réécrit vers public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

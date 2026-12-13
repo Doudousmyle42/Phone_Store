@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+# Lance le serveur de développement local (Git Bash / Linux / macOS).
+# Usage : sh dev/serve   (depuis le dossier site/)
+set -e
+cd "$(dirname "$0")/.."
+PORT="${PORT:-8080}"
+if [ ! -f storage/database.sqlite ]; then
+  echo "Base absente : lancez d'abord  php -c dev/php-dev.ini database/install.php --demo"
+  exit 1
+fi
+echo "Phone Store : http://localhost:${PORT}  (Ctrl+C pour arrêter)"
+exec php -c dev/php-dev.ini -S "localhost:${PORT}" -t public public/index.php

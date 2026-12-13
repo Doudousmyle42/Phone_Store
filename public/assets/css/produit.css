@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Phone Store : fiche produit
+   ========================================================================== */
+
+.fiche { display: grid; gap: var(--e-5); padding-bottom: var(--e-6); }
+
+/* ===== Galerie : glisser sur mobile, vignettes sur desktop ===== */
+.galerie { margin-inline: calc(var(--marge) * -1); }
+.galerie__piste { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0; padding: 0; list-style: none; }
+.galerie__piste > li { scroll-snap-align: center; }
+.galerie__vue { position: relative; aspect-ratio: 1; display: grid; place-content: center; justify-items: center; gap: var(--e-2); background: var(--gris-fond); color: var(--texte-doux); font-size: 14px; text-align: center; overflow: hidden; }
+.galerie__vue img { width: 100%; height: 100%; object-fit: cover; }
+.galerie__vue .icone { width: 120px; height: 120px; stroke-width: 1; }
+.galerie__vue--vrai { background: var(--cyan-voile); }
+.galerie__etiquette { position: absolute; left: var(--e-3); bottom: var(--e-3); padding: 2px var(--e-2); border-radius: var(--rayon-s); background: var(--blanc); color: var(--petrole); font-size: 14px; font-weight: 600; }
+.galerie__principale { position: relative; }
+.galerie__points { display: flex; justify-content: center; margin: var(--e-2) 0 0; padding: 0; list-style: none; }
+.galerie__points button { width: var(--cible); height: var(--cible); border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+.galerie__points button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--petrole); }
+.galerie__points button[aria-current="true"]::before { background: var(--petrole); }
+.galerie__vignettes { display: none; }
+
+/* ===== Achat ===== */
+.achat__badges { display: flex; flex-wrap: wrap; gap: var(--e-2); margin-bottom: var(--e-2); }
+.achat__nom { font-family: var(--police-titre); font-weight: 500; font-size: 28px; line-height: 1.15; color: var(--petrole); }
+.achat__accroche { margin-top: var(--e-1); color: var(--texte-doux); }
+.achat__prix { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--e-1) var(--e-3); margin-top: var(--e-4); }
+.achat__maj { font-size: 14px; color: var(--texte-doux); }
+.faits { display: grid; gap: var(--e-2); margin: var(--e-4) 0 0; padding: var(--e-3) var(--e-4); border-radius: var(--rayon-l); background: var(--gris-fond); list-style: none; }
+.faits li { display: flex; align-items: center; gap: var(--e-2); font-size: 15px; }
+.faits .icone { width: 20px; height: 20px; color: var(--sarcelle); }
+.faits strong { font-weight: 600; color: var(--petrole); }
+.faits .faits__stock { color: var(--succes); font-weight: 600; }
+
+.option { border: 0; margin: var(--e-5) 0 0; padding: 0; min-width: 0; }
+.option legend, .option__libelle { padding: 0; margin-bottom: var(--e-2); font-weight: 600; color: var(--petrole); }
+.option legend span { font-weight: 400; color: var(--texte-doux); }
+.option__liste { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.option__choix { position: relative; }
+.option__choix input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.option__choix span { display: inline-flex; align-items: center; gap: var(--e-2); min-height: var(--cible); min-width: var(--cible); padding: 0 var(--e-4); border: 1px solid var(--texte-doux); border-radius: var(--rayon); background: var(--blanc); font-weight: 500; }
+.option__choix input:checked + span { border: 2px solid var(--sarcelle-fonce); background: var(--cyan-voile); color: var(--petrole); font-weight: 600; }
+.option__choix input:focus-visible + span { outline: 3px solid var(--sarcelle-fonce); outline-offset: 2px; }
+.option__choix input:disabled + span { color: var(--texte-doux); background: var(--gris-fond); text-decoration: line-through; border-style: dashed; }
+
+.achat__actions { display: grid; gap: var(--e-3); margin-top: var(--e-5); }
+.achat__actions form { margin: 0; }
+.achat__actions > .btn--contour, .achat__actions > .btn--whatsapp { grid-column: 1 / -1; }
+.reassurance { display: grid; gap: var(--e-3); margin: var(--e-5) 0 0; padding: var(--e-4); border-radius: var(--rayon-l); background: var(--cyan-voile); list-style: none; color: var(--petrole); }
+.reassurance li { display: grid; grid-template-columns: 24px 1fr; gap: var(--e-3); font-size: 15px; }
+.reassurance .icone { color: var(--sarcelle-fonce); }
+.reassurance strong { display: block; color: var(--petrole); font-weight: 600; }
+
+/* ===== Rupture de stock ===== */
+.rupture { margin-top: var(--e-4); padding: var(--e-4); border: 1px solid var(--bordure); border-radius: var(--rayon-l); background: var(--gris-fond); }
+.rupture__titre { font-family: var(--police-titre); font-weight: 500; font-size: 24px; color: var(--petrole); }
+.rupture p { margin-top: var(--e-2); color: var(--texte-doux); }
+.rupture .btn { margin-top: var(--e-3); }
+.rupture form { display: grid; gap: var(--e-2); margin-top: var(--e-3); }
+.rupture label { font-weight: 600; }
+
+/* ===== Détails ===== */
+.details { padding-block: var(--e-6); border-top: 1px solid var(--bordure); }
+.details__grille { display: grid; gap: var(--e-6); }
+.details .titre-section, .similaires .titre-section { margin-bottom: var(--e-4); }
+.titre-section--espace { margin-top: var(--e-6); }
+.texte { max-width: 65ch; }
+.texte p + p { margin-top: var(--e-3); }
+.caract { display: grid; grid-template-columns: minmax(110px, 40%) 1fr; border-top: 1px solid var(--bordure); margin: 0; }
+.caract dt, .caract dd { padding: var(--e-3) 0; border-bottom: 1px solid var(--bordure); }
+.caract dt { color: var(--texte-doux); font-size: 15px; padding-right: var(--e-3); }
+.caract dd { font-weight: 500; color: var(--petrole); }
+.mention { margin-top: var(--e-2); font-size: 14px; color: var(--texte-doux); }
+.video { position: relative; display: grid; place-items: center; width: 100%; max-width: 320px; aspect-ratio: 9 / 16; border: 0; border-radius: var(--rayon-l); background: var(--petrole-nuit); color: var(--cyan-pale); font-size: 14px; padding: var(--e-4); text-align: center; cursor: pointer; }
+.video__lecture { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 64px; height: 64px; border-radius: 50%; background: var(--cyan-pale); color: var(--petrole-nuit); display: grid; place-items: center; }
+.video__lecture .icone { fill: currentColor; stroke: none; margin-left: 4px; }
+
+/* ===== Produits similaires ===== */
+.similaires { padding-block: var(--e-6); background: var(--gris-fond); }
+.rangee { display: grid; grid-auto-flow: column; grid-auto-columns: 46%; gap: var(--e-3); overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--marge) * -1); padding: 0 var(--marge) var(--e-3); list-style: none; }
+.rangee > li { scroll-snap-align: start; }
+
+/* ===== Barre d'achat collante (mobile) ===== */
+.barre-achat { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: flex; align-items: center; gap: var(--e-3); min-height: var(--hauteur-barre-achat); padding: var(--e-3) var(--marge) calc(var(--e-3) + env(safe-area-inset-bottom)); background: var(--blanc); border-top: 1px solid var(--bordure); box-shadow: var(--ombre-haut); }
+.barre-achat form { flex: 1; display: flex; margin: 0; }
+.barre-achat__prix { display: grid; line-height: 1.15; }
+.barre-achat__nom { font-size: 14px; color: var(--texte-doux); }
+.barre-achat .prix { font-size: 24px; }
+.barre-achat .btn { flex: 1; }
+/* Sur la fiche, le pied et le bouton WhatsApp laissent la place à la barre */
+.page-produit .pied { padding-bottom: calc(var(--hauteur-barre-achat) + var(--e-8) + 32px); }
+.page-produit .wa-flottant { bottom: calc(var(--hauteur-barre-achat) + var(--e-3) + env(safe-area-inset-bottom)); }
+
+@media (min-width: 768px) {
+  .galerie { margin-inline: 0; }
+  .galerie__vue { border-radius: var(--rayon-l); }
+  .rangee { grid-auto-columns: 31%; }
+  .details__grille { grid-template-columns: 1fr 1fr; }
+  .achat__actions { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+  .fiche { grid-template-columns: 7fr 5fr; gap: var(--e-7); align-items: start; }
+  .galerie { display: grid; grid-template-columns: 80px 1fr; gap: var(--e-3); }
+  .galerie__vignettes { display: grid; gap: var(--e-2); align-content: start; margin: 0; padding: 0; list-style: none; grid-row: 1; }
+  .galerie__vignettes button { width: 80px; aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--bordure); border-radius: var(--rayon); background: var(--gris-fond); color: var(--texte-doux); cursor: pointer; padding: 0; overflow: hidden; }
+  .galerie__vignettes button img { width: 100%; height: 100%; object-fit: cover; }
+  .galerie__vignettes button[aria-current="true"] { border: 2px solid var(--sarcelle-fonce); }
+  .galerie__vignettes .icone { width: 36px; height: 36px; stroke-width: 1.5; }
+  .galerie__principale { grid-column: 2; }
+  .galerie__points { display: none; }
+  .achat { position: sticky; top: 150px; }
+  .achat__nom { font-size: 34px; }
+  .prix--grand { font-size: 44px; }
+  .achat__actions { grid-template-columns: 1fr; }
+  .rangee { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; margin: 0; padding: 0; }
+  .barre-achat { display: none; }
+  .page-produit .wa-flottant { bottom: calc(var(--marge) + env(safe-area-inset-bottom)); }
+  .page-produit .pied { padding-bottom: var(--e-8); }
+}
+@media (min-width: 1180px) {
+  .achat { top: 104px; }
+}
