@@ -32,6 +32,7 @@ declare(strict_types=1);
       <div>
         <h2 class="pied__titre">Infos</h2>
         <ul>
+          <li><a href="<?= e(url('/suivi')) ?>">Suivre ma commande</a></li>
           <li><a href="<?= e(url('/reparations')) ?>">Réparations</a></li>
           <li><a href="<?= e(url('/boutique')) ?>">La boutique</a></li>
           <li><a href="<?= e(url('/mentions-legales')) ?>">Mentions légales</a></li>

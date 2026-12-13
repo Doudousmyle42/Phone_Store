@@ -41,7 +41,7 @@ $noindex = (bool) ($noindex ?? false);
   </main>
   <footer class="pied pied--tunnel sur-sombre">
     <div class="conteneur">
-      <p><a href="<?= e(url('/')) ?>">Retour à la boutique</a> · <a href="<?= e(url('/mentions-legales')) ?>">Mentions légales</a> · <a href="<?= e(url('/confidentialite')) ?>">Confidentialité</a></p>
+      <p><a href="<?= e(url('/')) ?>">Retour à la boutique</a> · <a href="<?= e(url('/suivi')) ?>">Suivre ma commande</a> · <a href="<?= e(url('/mentions-legales')) ?>">Mentions légales</a> · <a href="<?= e(url('/confidentialite')) ?>">Confidentialité</a></p>
     </div>
   </footer>
   <script src="<?= e(asset('js/app.js')) ?>" defer></script>

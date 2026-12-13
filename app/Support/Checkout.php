@@ -46,4 +46,21 @@ final class Checkout
     {
         return isset(self::PAYMENT_METHODS[$method]);
     }
+
+    /** Message WhatsApp pré-rempli de la page « commande reçue » (contient toujours le n° de commande). */
+    public static function whatsappMessage(array $order): string
+    {
+        $method = (string) ($order['payment_method'] ?? '');
+        $message = sprintf(
+            'Bonjour Phone Store, je viens de passer la commande n° %s (%s). Paiement : %s.',
+            (string) ($order['number'] ?? ''),
+            money((int) ($order['total'] ?? 0)),
+            self::PAYMENT_METHODS[$method] ?? $method
+        );
+        if (in_array($method, ['airtel', 'moov'], true)) {
+            $reference = trim((string) ($order['payment_reference'] ?? ''));
+            $message .= ' Référence : ' . ($reference !== '' ? $reference : 'à venir') . '.';
+        }
+        return $message;
+    }
 }

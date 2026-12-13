@@ -9,6 +9,7 @@ use App\Services\OrderException;
 use App\Services\OrderService;
 use App\Services\RateLimiter;
 use App\Support\Checkout;
+use App\Support\OrderStatus;
 
 /** Tunnel de commande : formulaire, enregistrement, page « commande reçue ». */
 final class CheckoutController
@@ -86,6 +87,9 @@ final class CheckoutController
 
         RateLimiter::hit('commande', $ip);
         Cart::clear();
+        // Mémorise la commande qui vient d'être passée : sa page s'affiche en « confirmation »
+        // dans cette session, et en « suivi » pour toute autre visite (lien /suivi, autre appareil).
+        $_SESSION['commande_confirmee'] = (string) $order['public_token'];
         redirect('/commande/recue/' . $order['public_token']);
     }
 
@@ -99,18 +103,18 @@ final class CheckoutController
         $method = (string) $order['payment_method'];
         $mobile = in_array($method, ['airtel', 'moov'], true);
         $reference = (string) ($order['payment_reference'] ?? '');
-        $message = sprintf(
-            'Bonjour Phone Store, je viens de passer la commande %s (%s). Paiement : %s.',
-            $order['number'],
-            money((int) $order['total']),
-            Checkout::PAYMENT_METHODS[$method] ?? $method
-        );
-        if ($mobile) {
-            $message .= ' Référence : ' . ($reference !== '' ? $reference : 'à venir') . '.';
-        }
+        $status = (string) $order['status'];
+
+        // Page à jeton privé : pas d'indexation, pas de fuite du jeton par le Referer, pas de cache partagé.
+        header('Referrer-Policy: no-referrer');
+        header('X-Robots-Tag: noindex, nofollow');
+        header('Cache-Control: no-store, private');
+
+        $justPlaced = hash_equals((string) ($_SESSION['commande_confirmee'] ?? ''), (string) $order['public_token']);
 
         view('checkout/recue', [
-            'title'           => 'Commande reçue — ' . setting('shop_name', 'Phone Store'),
+            'title'           => ($justPlaced ? 'Commande reçue' : 'Suivi de la commande ' . $order['number']) . ' — ' . setting('shop_name', 'Phone Store'),
+            'justPlaced'      => $justPlaced,
             'metaDescription' => '',
             'pageCss'         => ['tunnel.css'],
             'pageJs'          => ['checkout.js'],
@@ -118,10 +122,13 @@ final class CheckoutController
             'order'           => $order,
             'mobile'          => $mobile,
             'reference'       => $reference,
+            'status'          => $status,
+            'timeline'        => OrderStatus::timeline($status),
+            'awaitsPayment'   => OrderStatus::awaitsPayment($status),
             'operator'        => Checkout::PAYMENT_METHODS[$method] ?? $method,
             'payNumber'       => $mobile ? setting($method . '_number') : '',
             'payHolder'       => $mobile ? setting($method . '_holder') : '',
-            'waLink'          => wa_link($message),
+            'waLink'          => wa_link(Checkout::whatsappMessage($order)),
         ], 'tunnel');
     }
 
@@ -137,6 +144,10 @@ final class CheckoutController
 
         if (trim((string) ($order['payment_reference'] ?? '')) !== '') {
             flash('info', 'On a déjà ta référence. On vérifie ton paiement.');
+            redirect($back);
+        }
+        if (!OrderStatus::awaitsPayment((string) $order['status'])) {
+            flash('info', 'Cette commande n\'attend plus de référence de paiement.');
             redirect($back);
         }
         if (RateLimiter::tooMany('reference', client_ip(), 10, 3600)) {

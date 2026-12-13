@@ -15,6 +15,7 @@ use App\Controllers\CheckoutController;
 use App\Controllers\HomeController;
 use App\Controllers\PageController;
 use App\Controllers\ProductController;
+use App\Controllers\TrackingController;
 use App\Core\Router;
 
 return static function (Router $r): void {
@@ -35,6 +36,8 @@ return static function (Router $r): void {
     $r->post('/commande', [CheckoutController::class, 'submit']);
     $r->get('/commande/recue/{token}', [CheckoutController::class, 'received']);
     $r->post('/commande/recue/{token}/reference', [CheckoutController::class, 'reference']);
+    $r->get('/suivi', [TrackingController::class, 'form']);
+    $r->post('/suivi', [TrackingController::class, 'submit']);
 
     $r->get('/reparations', [PageController::class, 'repairs']);
     $r->get('/boutique', [PageController::class, 'shop']);

@@ -6,28 +6,60 @@
 /** @var string $payNumber */
 /** @var string $payHolder */
 /** @var string $waLink */
+/** @var string $status */
+/** @var list<array{key:string,label:string,state:string}> $timeline */
+/** @var bool $awaitsPayment */
 use App\Support\Checkout;
+use App\Support\OrderStatus;
 
 $total = (int) $order['total'];
 $deliveryLabel = Checkout::DELIVERY_MODES[$order['delivery_mode']] ?? $order['delivery_mode'];
 ?>
 <div class="conteneur">
   <?= partial('flashes') ?>
+<?php if ($justPlaced): ?>
   <ol class="etapes" aria-label="Étapes de la commande">
     <li class="fait">1. Panier</li>
     <li class="fait">2. Coordonnées</li>
     <li aria-current="step">3. Confirmation</li>
   </ol>
+<?php endif; ?>
   <div class="confirmation__tete espace-haut">
+<?php if ($justPlaced): ?>
     <span class="confirmation__coche"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg></span>
     <h1 class="titre-page" id="t-recue">C'est noté !</h1>
     <p>Merci pour ta confiance. Ta commande est enregistrée.</p>
+<?php else: ?>
+    <h1 class="titre-page" id="t-recue">Suivi de ta commande</h1>
+    <p>Voici où en est ta commande.</p>
+<?php endif; ?>
     <div class="numero">
       <span>N° de commande</span>
       <span class="numero__valeur"><?= e($order['number']) ?></span>
       <button class="btn-copier" type="button" data-copier="<?= e($order['number']) ?>" hidden><svg class="icone" aria-hidden="true"><use href="#i-copier"/></svg>Copier</button>
     </div>
+<?php if ($justPlaced): ?>
+    <p class="astuce-suivi">Garde ton n° de commande : tu pourras suivre ta commande sur <a href="<?= e(url('/suivi')) ?>">/suivi</a> avec ton téléphone.</p>
+<?php endif; ?>
   </div>
+
+  <section class="bloc espace-haut" aria-labelledby="t-statut">
+    <h2 class="titre-bloc" id="t-statut">Où en est ta commande ?</h2>
+<?php if ($status === OrderStatus::ANNULEE): ?>
+    <p class="statut-suivi__annulee"><strong>Commande annulée.</strong> Une question ? Écris-nous sur WhatsApp.</p>
+<?php else: ?>
+    <ol class="frise" aria-label="Avancement de la commande">
+<?php foreach ($timeline as $step): ?>
+      <li<?= $step['state'] === 'fait' ? ' class="fait"' : '' ?><?= $step['state'] === 'actuel' ? ' aria-current="step"' : '' ?>><?= e($step['label']) ?><?= $step['state'] === 'fait' ? '<span class="sr-only"> (fait)</span>' : '' ?></li>
+<?php endforeach; ?>
+    </ol>
+<?php endif; ?>
+    <div class="statut-suivi__meta">
+      <span>Statut actuel : <strong><?= e(OrderStatus::label($status)) ?></strong></span>
+      <span>Commande du <?= e(date_fr((string) $order['created_at'])) ?></span>
+      <span>Remise : <?= e($deliveryLabel) ?></span>
+    </div>
+  </section>
 
   <div class="confirmation__colonnes">
 <?php if ($mobile): ?>
@@ -45,7 +77,11 @@ $deliveryLabel = Checkout::DELIVERY_MODES[$order['delivery_mode']] ?? $order['de
           <span class="a-copier"><strong><?= e($order['number']) ?></strong><button class="btn-copier" type="button" data-copier="<?= e($order['number']) ?>" hidden><svg class="icone" aria-hidden="true"><use href="#i-copier"/></svg>Copier</button></span></div></li>
         <li><div>Tu reçois un SMS avec une référence de transaction. Colle-la ci-dessous.</div></li>
       </ol>
-<?php if ($reference === ''): ?>
+<?php if (!$awaitsPayment && $status !== OrderStatus::ANNULEE): ?>
+      <div class="reference">
+        <p><strong>Paiement validé.</strong> Merci !</p>
+      </div>
+<?php elseif ($reference === '' && $awaitsPayment): ?>
       <form class="reference" method="post" action="<?= e(url('/commande/recue/' . $order['public_token'] . '/reference')) ?>">
         <?= csrf_field() ?>
         <div class="champ">
@@ -55,7 +91,7 @@ $deliveryLabel = Checkout::DELIVERY_MODES[$order['delivery_mode']] ?? $order['de
         <button class="btn btn--principal btn--bloc" type="submit">Envoyer la référence</button>
         <p class="doux">On vérifie la réception dans notre application avant l'envoi. Tu reçois la confirmation sur WhatsApp.</p>
       </form>
-<?php else: ?>
+<?php elseif ($reference !== ''): ?>
       <div class="reference">
         <p>Référence reçue : <strong><?= e($reference) ?></strong></p>
         <p class="doux">On vérifie ton paiement. Tu reçois la confirmation sur WhatsApp.</p>

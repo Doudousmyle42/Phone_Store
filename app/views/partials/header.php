@@ -1,7 +1,7 @@
 <?php
 /**
  * En-tête boutique : bandeau réassurance, logo, navigation, recherche, panier, menu mobile.
- * Variables : $activeNav (accueil|catalogue|telephones|tablettes|tv|accessoires|reparations|boutique|'').
+ * Variables : $activeNav (accueil|catalogue|telephones|tablettes|tv|accessoires|reparations|boutique|suivi|'').
  */
 declare(strict_types=1);
 
@@ -72,6 +72,7 @@ $panierLabel = $cartCount > 0 ? 'Panier, ' . $cartCount . ($cartCount > 1 ? ' ar
     <?php foreach ($navItems as [$cle, $libelle, $lien, $icone]): ?>
       <li><a href="<?= e($lien) ?>"<?= $activeNav === $cle ? ' aria-current="page"' : '' ?>><svg class="icone" aria-hidden="true"><use href="#<?= e($icone) ?>"/></svg><?= e($libelle) ?></a></li>
     <?php endforeach; ?>
+      <li><a href="<?= e(url('/suivi')) ?>"<?= $activeNav === 'suivi' ? ' aria-current="page"' : '' ?>><svg class="icone" aria-hidden="true"><use href="#i-boite"/></svg>Suivre ma commande</a></li>
   </ul>
   <div class="menu__bas">
     <p>Une question ? On répond tout de suite.</p>

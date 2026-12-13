@@ -31,4 +31,40 @@ final class OrderStatus
     {
         return isset(self::LABELS[$status]);
     }
+
+    /** Étapes de la frise client, dans l'ordre (« annulée » est affichée à part). */
+    public const TIMELINE = [
+        self::NOUVELLE   => 'Commande reçue',
+        self::A_VERIFIER => 'Paiement à vérifier',
+        self::PAYEE      => 'Payée',
+        self::PRETE      => 'Prête',
+        self::LIVREE     => 'Livrée / remise',
+    ];
+
+    /**
+     * Frise client : chaque étape avec son état « fait », « actuel » ou « a-venir ».
+     * Commande annulée ou statut inconnu : liste vide.
+     *
+     * @return list<array{key:string,label:string,state:string}>
+     */
+    public static function timeline(string $status): array
+    {
+        $keys = array_keys(self::TIMELINE);
+        $position = array_search($status, $keys, true);
+        if ($position === false) {
+            return [];
+        }
+        $steps = [];
+        foreach ($keys as $i => $key) {
+            $state = $i < $position ? 'fait' : ($i === $position ? 'actuel' : 'a-venir');
+            $steps[] = ['key' => $key, 'label' => self::TIMELINE[$key], 'state' => $state];
+        }
+        return $steps;
+    }
+
+    /** Le client peut encore saisir sa référence Mobile Money (paiement pas encore validé). */
+    public static function awaitsPayment(string $status): bool
+    {
+        return $status === self::NOUVELLE || $status === self::A_VERIFIER;
+    }
 }

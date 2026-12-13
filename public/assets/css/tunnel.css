@@ -83,3 +83,22 @@ details.recap-replie[open] summary .icone { rotate: 180deg; }
 
 /* Champ piège anti-robots : hors écran, jamais visible ni atteignable au clavier. */
 .champ-piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Suivi de commande : formulaire étroit. */
+.suivi { max-width: 560px; padding-bottom: var(--e-7); }
+
+/* Frise d'avancement de la commande (verticale en mobile, horizontale dès 768 px). */
+.frise { display: grid; gap: var(--e-3); margin: var(--e-4) 0 0; padding: 0; list-style: none; counter-reset: frise; }
+.frise li { display: grid; grid-template-columns: 28px 1fr; align-items: center; gap: var(--e-3); font-size: 15px; color: var(--texte-doux); }
+.frise li::before { counter-increment: frise; content: counter(frise); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--bordure); background: var(--blanc); font-weight: 600; font-size: 14px; }
+.frise .fait { color: var(--petrole); }
+.frise .fait::before { content: "✓"; border-color: var(--petrole); background: var(--petrole); color: var(--texte-inverse); }
+.frise [aria-current="step"] { color: var(--petrole); font-weight: 600; }
+.frise [aria-current="step"]::before { border-color: var(--sarcelle-fonce); background: var(--sarcelle-fonce); color: var(--texte-inverse); }
+.statut-suivi__meta { display: grid; gap: var(--e-1); margin-top: var(--e-3); font-size: 14px; color: var(--texte-doux); }
+.statut-suivi__annulee { margin-top: var(--e-3); padding: var(--e-3) var(--e-4); border-left: 4px solid var(--texte-doux); border-radius: var(--rayon); background: var(--gris-fond); }
+.astuce-suivi { margin-top: var(--e-3); font-size: 14px; color: var(--texte-doux); }
+@media (min-width: 768px) {
+  .frise { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .frise li { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+}

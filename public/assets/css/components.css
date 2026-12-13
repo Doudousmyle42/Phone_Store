@@ -7,7 +7,7 @@
 .logo { display: flex; align-items: center; gap: var(--e-2); min-width: 140px; margin-right: auto; color: var(--petrole); text-decoration: none; }
 .logo__picto { width: 44px; height: 37px; flex: none; }
 .logo__textes { display: flex; flex-direction: column; align-items: center; line-height: 1; }
-.logo__nom { font-family: var(--police-titre); font-weight: 700; font-size: 26px; letter-spacing: 0.01em; text-transform: uppercase; color: var(--petrole); }
+.logo__nom { font-family: var(--police-titre); font-weight: 700; font-size: 26px; letter-spacing: 0.01em; text-transform: uppercase; color: var(--petrole); white-space: nowrap; }
 .logo__slogan { margin-top: 3px; font-family: var(--police-texte); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sarcelle-fonce); white-space: nowrap; }
 /* Éléments du symbole #logo-caddie (couleurs pilotées par variables CSS) */
 .logo-ecran1 { fill: var(--logo-ecran1, var(--cyan-pale)); stroke: var(--logo-accent, var(--sarcelle)); }
@@ -41,7 +41,7 @@
 
 /* En-tête du tunnel de commande : épuré, sans navigation */
 .entete--tunnel .entete__barre { gap: var(--e-2); }
-.entete__aide { display: inline-flex; align-items: center; gap: var(--e-1); min-height: var(--cible); padding-inline: var(--e-1); font-size: 14px; font-weight: 600; color: var(--succes); text-decoration: none; }
+.entete__aide { display: inline-flex; align-items: center; gap: var(--e-1); min-height: var(--cible); padding-inline: var(--e-1); font-size: 14px; font-weight: 600; color: var(--succes); text-decoration: none; white-space: nowrap; }
 .entete__aide .icone { width: 20px; height: 20px; }
 
 /* Menu mobile plein écran : :target sans JS, classe .est-ouvert avec app.js */

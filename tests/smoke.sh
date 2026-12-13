@@ -78,8 +78,30 @@ if [ -n "$SLUG" ]; then
     RT="$(csrf <<<"$REC")"
     C="$(curl -s -o /dev/null -w '%{http_code}' -b "$JAR" -c "$JAR" --data-urlencode "_csrf=$RT" --data-urlencode "payment_reference=SMOKE123" "$BASE_URL$RPATH/reference")"
     check "POST référence de paiement (3xx ou 200)" "$([[ "$C" =~ ^(30|200) ]] && echo 1 || echo 0)"
+    check "page reçue : phrase de suivi" "$(has "$REC" 'tu pourras suivre ta commande')"
+    check "page reçue : frise d'avancement" "$(has "$REC" 'class="frise"')"
+    RH="$(curl -s -D - -o /dev/null -b "$JAR" "$BASE_URL$RPATH")"
+    check "page reçue : Referrer-Policy no-referrer" "$(grep -qi '^referrer-policy: no-referrer' <<<"$RH" && echo 1 || echo 0)"
   fi
 fi
+
+echo "== Suivi de commande"
+SUI="$(body /suivi)"
+check "GET /suivi 200" "$([ "$(code /suivi)" = 200 ] && echo 1 || echo 0)"
+check "/suivi noindex" "$(has "$SUI" 'noindex')"
+check "pied de page : lien « Suivre ma commande »" "$(has "$(body /)" '/suivi')"
+ST="$(csrf <<<"$SUI")"
+R="$(curl -s -b "$JAR" -c "$JAR" --data-urlencode "_csrf=$ST" --data-urlencode "order_number=PS-1999-9999" --data-urlencode "phone=074000000" "$BASE_URL/suivi")"
+check "POST /suivi inconnu => message générique" "$(has "$R" 'Aucune commande ne correspond')"
+if [ -n "${NUM:-}" ]; then
+  R="$(curl -s -b "$JAR" -c "$JAR" --data-urlencode "_csrf=$ST" --data-urlencode "order_number=$NUM" --data-urlencode "phone=074000001" "$BASE_URL/suivi")"
+  check "POST /suivi mauvais téléphone => même message" "$(has "$R" 'Aucune commande ne correspond')"
+  LOWER="$(tr 'A-Z-' 'a-z ' <<<"$NUM")"
+  LOC="$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -b "$JAR" -c "$JAR" --data-urlencode "_csrf=$ST" --data-urlencode "order_number=$LOWER" --data-urlencode "phone=+241 74 39 98 39" "$BASE_URL/suivi")"
+  check "POST /suivi n° + téléphone => /commande/recue/<token>" "$([[ "$LOC" == 30*/commande/recue/* ]] && echo 1 || echo 0)"
+fi
+C="$(curl -s -o /dev/null -w '%{http_code}' -b "$JAR" -c "$JAR" --data 'order_number=PS-1999-9999&phone=074000000' "$BASE_URL/suivi")"
+check "POST /suivi sans _csrf => 419" "$([ "$C" = 419 ] && echo 1 || echo 0)"
 
 C="$(curl -s -o /dev/null -w '%{http_code}' -b "$JAR" -c "$JAR" --data 'product_id=1&quantity=1' "$BASE_URL/panier/ajouter")"
 check "POST sans _csrf => 419" "$([ "$C" = 419 ] && echo 1 || echo 0)"

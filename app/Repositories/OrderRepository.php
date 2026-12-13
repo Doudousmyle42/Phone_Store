@@ -28,6 +28,17 @@ final class OrderRepository
         return $this->withItems($stmt->fetch() ?: null);
     }
 
+    /** Commande (sans articles) par n° exact « PS-AAAA-NNNN », pour le suivi client. */
+    public function findByNumber(string $number): ?array
+    {
+        if (!preg_match('/^PS-\d{4}-\d{4,6}$/', $number)) {
+            return null;
+        }
+        $stmt = Db::pdo()->prepare('SELECT id, number, public_token, customer_phone FROM orders WHERE number = :n');
+        $stmt->execute([':n' => $number]);
+        return $stmt->fetch() ?: null;
+    }
+
     /** Commandes les plus récentes d'abord, filtrables par statut. */
     public function paginate(?string $status = null, int $limit = 50, int $offset = 0): array
     {
